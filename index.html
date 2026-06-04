@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diego Managlia - Portfólio</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- Cabeçalho fixo com menu de navegação -->
+    <header id="topo">
+        <nav class="menu-nav">
+            <a href="#sobre" class="menu-logo">Diego Managlia</a>
+
+            <!-- Botão hamburguer exibido apenas em telas pequenas -->
+            <button id="btn-menu" class="btn-menu" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Links de navegação para as seções da página -->
+            <ul id="lista-menu" class="lista-menu">
+                <li><a href="#sobre" class="link-menu">Sobre mim</a></li>
+                <li><a href="#formacao" class="link-menu">Formação</a></li>
+                <li><a href="#portfolio" class="link-menu">Portfólio</a></li>
+                <li><a href="#contato" class="link-menu">Contato</a></li>
+            </ul>
+
+            <button id="btn-tema" class="btn-tema" aria-label="Alternar tema">
+                Tema Escuro
+            </button>
+        </nav>
+    </header>
+
+    <!-- Seção: Sobre mim -->
+    <section id="sobre" class="secao">
+        <div class="container">
+            <h2 class="titulo-secao">Sobre mim</h2>
+
+            <div class="sobre-conteudo">
+                <!-- Substitua o arquivo pela sua foto de perfil -->
+                <div class="foto-perfil">
+                    <img src="img/diego.jpg" alt="Foto de Diego Managlia" class="imagem-perfil">
+                </div>
+
+                <div class="sobre-texto">
+                    <h3>Diego Managlia Barboza</h3>
+                    <p class="sobre-cargo">Desenvolvedor Full Stack &amp; Analista de Dados</p>
+                    <p>
+                        Sou desenvolvedor Full Stack com experiência prática na criação e manutenção
+                        de aplicações web utilizando React, Node.js, C#, HTML, CSS e JavaScript.
+                        Tenho sólida experiência no desenvolvimento de interfaces responsivas,
+                        automações e integração de APIs.
+                    </p>
+                    <p>
+                        Também atuo como analista de dados com mais de 4 anos de experiência em
+                        Power Platform (Power BI, Power Automate e Power Apps), MySQL e processos
+                        de ETL. Tenho perfil prático e orientado à solução, com foco em resultados
+                        reais para os clientes.
+                    </p>
+
+                    <ul class="info-pessoal">
+                        <li><strong>Localização:</strong> Osasco/SP</li>
+                        <li><strong>E-mail:</strong> diego.managlia@gmail.com</li>
+                        <li><strong>Estado civil:</strong> Casado</li>
+                    </ul>
+
+                    <div class="links-sociais">
+                        <a href="https://www.linkedin.com/in/diegomanaglia" target="_blank" class="btn-link">LinkedIn</a>
+                        <a href="https://github.com/diegomanaglia" target="_blank" class="btn-link">GitHub</a>
+                        <a href="https://www.diegomanaglia.com/portfolio" target="_blank" class="btn-link">Portfólio</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="habilidades">
+                <h3>Habilidades Técnicas</h3>
+                <div class="lista-habilidades">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">C#</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">REST APIs</span>
+                    <span class="tag">Git/GitHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Formação acadêmica e experiência profissional -->
+    <section id="formacao" class="secao secao-cinza">
+        <div class="container">
+            <h2 class="titulo-secao">Formação</h2>
+
+            <div class="bloco-formacao">
+                <h3 class="subtitulo-secao">Formação Acadêmica</h3>
+
+                <div class="item-formacao">
+                    <div class="formacao-icone">&#127979;</div>
+                    <div class="formacao-info">
+                        <h4>Análise e Desenvolvimento de Sistemas</h4>
+                        <p class="formacao-instituicao">UNINTER - Centro Universitário Internacional</p>
+                        <p class="formacao-periodo">Cursando &mdash; Previsão de conclusão: 2027</p>
+                    </div>
+                </div>
+
+                <div class="item-formacao">
+                    <div class="formacao-icone">&#127979;</div>
+                    <div class="formacao-info">
+                        <h4>Engenharia Civil</h4>
+                        <p class="formacao-instituicao">UNIP - Universidade Paulista</p>
+                        <p class="formacao-periodo">Concluído em 2016</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bloco-formacao">
+                <h3 class="subtitulo-secao">Experiência Profissional</h3>
+
+                <div class="item-formacao">
+                    <div class="formacao-icone">&#128188;</div>
+                    <div class="formacao-info">
+                        <h4>Analista de Dados</h4>
+                        <p class="formacao-instituicao">V4 Company</p>
+                        <p class="formacao-periodo">Março/2022 &mdash; Atual</p>
+                        <ul class="lista-atividades">
+                            <li>Construção de dashboards em Power BI para unidades franqueadas</li>
+                            <li>Criação de queries SQL para extração e transformação de dados</li>
+                            <li>Desenvolvimento de scripts Python para automação de processos ETL</li>
+                            <li>Consumo de APIs REST para integração de dados externos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="item-formacao">
+                    <div class="formacao-icone">&#128188;</div>
+                    <div class="formacao-info">
+                        <h4>Desenvolvedor Full Stack</h4>
+                        <p class="formacao-instituicao">Alerta 1 Carapicuíba</p>
+                        <p class="formacao-periodo">Novembro/2022 &mdash; Fevereiro/2026</p>
+                        <ul class="lista-atividades">
+                            <li>Desenvolvimento de ERP customizado com React.js, Node.js e MySQL</li>
+                            <li>Migração de base de dados legada (DBF/FoxPro) para MySQL</li>
+                            <li>Integração com API do Bling para emissão fiscal (NFC-e/DANFe)</li>
+                            <li>Deploy no Firebase (backend) e Vercel (frontend)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="item-formacao">
+                    <div class="formacao-icone">&#128188;</div>
+                    <div class="formacao-info">
+                        <h4>Desenvolvedor Full Stack e Automações</h4>
+                        <p class="formacao-instituicao">TI ON DEMAND (Freelancer)</p>
+                        <p class="formacao-periodo">Março/2022 &mdash; Fevereiro/2026</p>
+                        <ul class="lista-atividades">
+                            <li>Criação de aplicações web com React, Node.js, HTML, CSS e JavaScript</li>
+                            <li>Projetos com bancos de dados MySQL, PostgreSQL e MongoDB</li>
+                            <li>Automações e dashboards com Python e Power Platform</li>
+                            <li>Desenvolvimento de ERP completo para oficinas de troca de óleo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bloco-formacao">
+                <h3 class="subtitulo-secao">Idiomas</h3>
+                <div class="item-formacao">
+                    <div class="formacao-icone">&#127760;</div>
+                    <div class="formacao-info">
+                        <h4>Inglês</h4>
+                        <p>Nível Avançado</p>
+                    </div>
+                </div>
+                <div class="item-formacao">
+                    <div class="formacao-icone">&#127760;</div>
+                    <div class="formacao-info">
+                        <h4>Português</h4>
+                        <p>Nativo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Projetos realizados -->
+    <section id="portfolio" class="secao">
+        <div class="container">
+            <h2 class="titulo-secao">Portfólio</h2>
+            <p class="descricao-secao">Alguns dos projetos que desenvolvi ao longo da minha carreira.</p>
+
+            <div class="grade-projetos">
+
+                <div class="card-projeto">
+                    <!-- Substitua pela imagem do projeto correspondente -->
+                    <div class="card-imagem">
+                        <img src="img/img1.png" alt="Portfólio pessoal de Diego Managlia">
+                    </div>
+                    <div class="card-info">
+                        <h3>Portfólio Pessoal</h3>
+                        <p>Site de portfólio profissional com projetos e experiências, desenvolvido com tecnologias modernas de frontend.</p>
+                        <div class="card-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="https://www.diegomanaglia.com/portfolio" target="_blank" class="btn-link">Ver projeto</a>
+                    </div>
+                </div>
+
+                <div class="card-projeto">
+                    <div class="card-imagem">
+                        <img src="img/img2.webp" alt="Sistema ERP Alerta 1">
+                    </div>
+                    <div class="card-info">
+                        <h3>Sistema ERP - Alerta 1</h3>
+                        <p>Sistema de gestão completo para empresa de Carapicuíba, substituindo um ERP legado de 23 anos. Inclui emissão fiscal via API do Bling.</p>
+                        <div class="card-tags">
+                            <span class="tag">React.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MySQL</span>
+                        </div>
+                        <span class="badge-privado">Projeto interno</span>
+                    </div>
+                </div>
+
+                <div class="card-projeto">
+                    <div class="card-imagem">
+                        <img src="img/img3.webp" alt="Dashboards Power BI V4 Company">
+                    </div>
+                    <div class="card-info">
+                        <h3>Dashboards de Dados - V4 Company</h3>
+                        <p>Construção de dashboards estratégicos para mais de 40 unidades franqueadas, transformando dados brutos em indicadores para tomada de decisão.</p>
+                        <div class="card-tags">
+                            <span class="tag">Power BI</span>
+                            <span class="tag">SQL</span>
+                            <span class="tag">Python</span>
+                        </div>
+                        <span class="badge-privado">Projeto interno</span>
+                    </div>
+                </div>
+
+                <div class="card-projeto">
+                    <div class="card-imagem">
+                        <img src="img/img4.webp" alt="ERP para oficinas de troca de óleo">
+                    </div>
+                    <div class="card-info">
+                        <h3>ERP para Oficinas</h3>
+                        <p>Sistema de gestão completo para oficinas de troca de óleo, focado em usabilidade e performance. Substitui sistemas legados do mercado.</p>
+                        <div class="card-tags">
+                            <span class="tag">React.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MySQL</span>
+                        </div>
+                        <span class="badge-privado">Em desenvolvimento</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Formulário de contato com validação em JavaScript -->
+    <section id="contato" class="secao secao-cinza">
+        <div class="container">
+            <h2 class="titulo-secao">Contato</h2>
+            <p class="descricao-secao">Fique à vontade para entrar em contato comigo.</p>
+
+            <div class="contato-conteudo">
+                <div class="contato-info">
+                    <h3>Informações de Contato</h3>
+
+                    <div class="contato-item">
+                        <strong>E-mail:</strong>
+                        <a href="mailto:diego.managlia@gmail.com">diego.managlia@gmail.com</a>
+                    </div>
+                    <div class="contato-item">
+                        <strong>Telefone:</strong>
+                        <span>(11) 97427-1521</span>
+                    </div>
+                    <div class="contato-item">
+                        <strong>Localização:</strong>
+                        <span>Osasco/SP - Brasil</span>
+                    </div>
+                    <div class="contato-item">
+                        <strong>LinkedIn:</strong>
+                        <a href="https://www.linkedin.com/in/diegomanaglia" target="_blank">linkedin.com/in/diegomanaglia</a>
+                    </div>
+                    <div class="contato-item">
+                        <strong>GitHub:</strong>
+                        <a href="https://github.com/diegomanaglia" target="_blank">github.com/diegomanaglia</a>
+                    </div>
+                </div>
+
+                <div class="contato-formulario">
+                    <h3>Envie uma mensagem</h3>
+
+                    <!-- novalidate desativa a validação padrão do navegador para usar a nossa em JavaScript -->
+                    <form id="form-contato" novalidate>
+
+                        <div class="campo-form">
+                            <label for="nome">Nome *</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome completo">
+                            <span class="erro" id="erro-nome"></span>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" placeholder="seu@email.com">
+                            <span class="erro" id="erro-email"></span>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="mensagem">Mensagem *</label>
+                            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem aqui..."></textarea>
+                            <span class="erro" id="erro-mensagem"></span>
+                        </div>
+
+                        <button type="submit" class="btn-enviar">Enviar mensagem</button>
+                    </form>
+
+                    <!-- Exibido pelo JavaScript após o envio bem-sucedido -->
+                    <div id="mensagem-sucesso" class="mensagem-sucesso" style="display: none;">
+                        Mensagem enviada com sucesso! Entrarei em contato em breve.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="rodape">
+        <div class="container">
+            <p>&copy; 2025 Diego Managlia Barboza. Todos os direitos reservados.</p>
+            <a href="#topo" class="voltar-topo">Voltar ao topo</a>
+        </div>
+    </footer>
+
+    <!-- Script carregado no final para não atrasar o carregamento da página -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,623 @@
+/* Remove margens e paddings padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variáveis de cor do tema claro (padrão) */
+:root {
+    --cor-fundo: #ffffff;
+    --cor-fundo-cinza: #f5f5f5;
+    --cor-texto: #333333;
+    --cor-texto-suave: #666666;
+    --cor-primaria: #2c5282;
+    --cor-primaria-escura: #1a365d;
+    --cor-destaque: #3182ce;
+    --cor-borda: #dddddd;
+    --cor-header: #1a365d;
+    --cor-header-texto: #ffffff;
+    --cor-tag-fundo: #ebf4ff;
+    --cor-tag-texto: #2c5282;
+    --cor-card-fundo: #ffffff;
+    --cor-erro: #c53030;
+    --cor-sucesso: #276749;
+    --cor-sucesso-fundo: #c6f6d5;
+}
+
+/* Sobrescreve as variáveis quando o tema escuro está ativo */
+body.tema-escuro {
+    --cor-fundo: #1a202c;
+    --cor-fundo-cinza: #2d3748;
+    --cor-texto: #e2e8f0;
+    --cor-texto-suave: #a0aec0;
+    --cor-primaria: #63b3ed;
+    --cor-primaria-escura: #4299e1;
+    --cor-destaque: #90cdf4;
+    --cor-borda: #4a5568;
+    --cor-header: #0d1117;
+    --cor-header-texto: #e2e8f0;
+    --cor-tag-fundo: #2a4365;
+    --cor-tag-texto: #bee3f8;
+    --cor-card-fundo: #2d3748;
+    --cor-erro: #fc8181;
+    --cor-sucesso: #9ae6b4;
+    --cor-sucesso-fundo: #276749;
+}
+
+/* padding-top reserva espaço para o menu fixo não cobrir o conteúdo */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    padding-top: 65px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Menu fixo no topo, z-index alto para ficar sobre todos os elementos */
+.menu-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    height: 65px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.menu-logo {
+    color: var(--cor-header-texto);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.lista-menu {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.link-menu {
+    color: var(--cor-header-texto);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+.link-menu:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Classe adicionada pelo JavaScript para destacar o link da seção atual */
+.link-menu.ativo {
+    background-color: rgba(255, 255, 255, 0.25);
+    font-weight: bold;
+}
+
+.btn-tema {
+    background-color: transparent;
+    color: var(--cor-header-texto);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.btn-tema:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Botão hamburguer oculto por padrão, aparece só em telas pequenas */
+.btn-menu {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.btn-menu span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: var(--cor-header-texto);
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+.secao {
+    padding: 70px 20px;
+    background-color: var(--cor-fundo);
+}
+
+.secao-cinza {
+    background-color: var(--cor-fundo-cinza);
+}
+
+/* Limita a largura do conteúdo e centraliza na tela */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.titulo-secao {
+    font-size: 2rem;
+    color: var(--cor-primaria);
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--cor-primaria);
+    display: inline-block;
+}
+
+.descricao-secao {
+    color: var(--cor-texto-suave);
+    margin-bottom: 40px;
+    margin-top: 10px;
+}
+
+.sobre-conteudo {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 50px;
+    margin-top: 30px;
+}
+
+.foto-perfil {
+    flex-shrink: 0;
+}
+
+.imagem-perfil {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--cor-primaria);
+    background-color: var(--cor-borda);
+    display: block;
+}
+
+.sobre-texto h3 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    color: var(--cor-texto);
+}
+
+.sobre-cargo {
+    color: var(--cor-primaria);
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.sobre-texto p {
+    margin-bottom: 12px;
+    color: var(--cor-texto);
+}
+
+.info-pessoal {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.info-pessoal li {
+    margin-bottom: 6px;
+    color: var(--cor-texto);
+}
+
+.links-sociais {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.btn-link {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.btn-link:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+.habilidades {
+    margin-top: 20px;
+}
+
+.habilidades h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.lista-habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background-color: var(--cor-tag-fundo);
+    color: var(--cor-tag-texto);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.bloco-formacao {
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+.subtitulo-secao {
+    font-size: 1.3rem;
+    color: var(--cor-primaria);
+    margin-bottom: 20px;
+    padding-left: 12px;
+    border-left: 4px solid var(--cor-primaria);
+}
+
+.item-formacao {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background-color: var(--cor-card-fundo);
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+    align-items: flex-start;
+}
+
+.formacao-icone {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    width: 45px;
+    text-align: center;
+}
+
+.formacao-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    color: var(--cor-texto);
+}
+
+.formacao-instituicao {
+    color: var(--cor-primaria);
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.formacao-periodo {
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.lista-atividades {
+    padding-left: 18px;
+    margin-top: 8px;
+}
+
+.lista-atividades li {
+    margin-bottom: 4px;
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+}
+
+/* Grade de 2 colunas para os cards de projeto */
+.grade-projetos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card-projeto {
+    background-color: var(--cor-card-fundo);
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+    overflow: hidden;
+}
+
+.card-imagem {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: var(--cor-borda);
+}
+
+.card-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--cor-texto);
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.badge-privado {
+    display: inline-block;
+    background-color: var(--cor-fundo-cinza);
+    color: var(--cor-texto-suave);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    border: 1px solid var(--cor-borda);
+}
+
+/* Layout de 2 colunas: informações de contato e formulário */
+.contato-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.contato-info h3,
+.contato-formulario h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--cor-texto);
+}
+
+.contato-item {
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+}
+
+.contato-item strong {
+    display: block;
+    color: var(--cor-primaria);
+    margin-bottom: 2px;
+}
+
+.contato-item a {
+    color: var(--cor-texto);
+    text-decoration: none;
+}
+
+.contato-item a:hover {
+    color: var(--cor-destaque);
+    text-decoration: underline;
+}
+
+.campo-form {
+    margin-bottom: 18px;
+}
+
+.campo-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--cor-texto);
+}
+
+.campo-form input,
+.campo-form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    transition: border-color 0.2s;
+}
+
+.campo-form input:focus,
+.campo-form textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+}
+
+/* Borda vermelha aplicada pelo JavaScript quando o campo está inválido */
+.campo-form input.campo-invalido,
+.campo-form textarea.campo-invalido {
+    border-color: var(--cor-erro);
+}
+
+/* min-height evita que o layout "pule" quando a mensagem aparece */
+.erro {
+    display: block;
+    color: var(--cor-erro);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    min-height: 18px;
+}
+
+.btn-enviar {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-enviar:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+.mensagem-sucesso {
+    margin-top: 15px;
+    padding: 14px 18px;
+    background-color: var(--cor-sucesso-fundo);
+    color: var(--cor-sucesso);
+    border-radius: 4px;
+    font-weight: bold;
+    border: 1px solid var(--cor-sucesso);
+}
+
+.rodape {
+    background-color: var(--cor-header);
+    color: var(--cor-header-texto);
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.rodape .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rodape p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.voltar-topo {
+    color: var(--cor-header-texto);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 14px;
+    border-radius: 4px;
+    transition: opacity 0.2s;
+}
+
+.voltar-topo:hover {
+    opacity: 1;
+}
+
+/* Ajustes para telas menores que 768px (tablets e celulares) */
+@media (max-width: 768px) {
+    .btn-menu {
+        display: flex;
+        order: 3;
+    }
+
+    .btn-tema {
+        order: 2;
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+
+    /* Menu oculto por padrão; a classe "aberto" é adicionada pelo JavaScript */
+    .lista-menu {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background-color: var(--cor-header);
+        flex-direction: column;
+        padding: 10px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .lista-menu.aberto {
+        display: flex;
+    }
+
+    .lista-menu li {
+        text-align: center;
+    }
+
+    .link-menu {
+        display: block;
+        padding: 12px 20px;
+    }
+
+    .sobre-conteudo {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .links-sociais {
+        justify-content: center;
+    }
+
+    .lista-habilidades {
+        justify-content: center;
+    }
+
+    .grade-projetos {
+        grid-template-columns: 1fr;
+    }
+
+    .contato-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .titulo-secao {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-nav {
+        padding: 0 15px;
+    }
+
+    .menu-logo {
+        font-size: 1rem;
+    }
+
+    .secao {
+        padding: 50px 15px;
+    }
+
+    .imagem-perfil {
+        width: 140px;
+        height: 140px;
+    }
+}
